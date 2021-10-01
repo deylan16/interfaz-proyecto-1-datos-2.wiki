@@ -63,33 +63,42 @@ El juego debe desarrollarse en dos bloques principales, uno servidor que manejar
 
 ### Listas enlazadas
 
-Se implementaron mediante el uso de arrays, ordena elementos enlazandolos entre sí, en este caso para acceder a ellos simplemente basta con indicar la posición a la que se desea acceder y se devuelve el valor guardado. 
+Se utilizaron para guardar las velocidades de las pelotas en juego,  se implementaron mediante arrays ya que estos ordena elementos enlazándolos entre sí. Dado que no se ocupaba una funcionalidad específica, para acceder a un elemento simplemente basta con indicar la posición a la que se desea acceder y se devuelve el valor guardado, esto significa que la posición del elemento sirve como identificador de cada bola y se ahorra el crear una nueva estructura. Se crearon funciones para modificar el contenido, algunas aumenta el valor de las bolas, otras añaden o eliminan bolas.
+![Implementación](http://imgfz.com/i/wiDpRQ2.png)
+![Ejemplo función que modifica cuando se pierde bola](http://imgfz.com/i/eGBOxVb.png)
 
 ### Matriz
 
-Se implementó una matriz para archivar los bloques, con esto se sobre entiende que la matriz conitiene los diferentes tipos de bloques. UNa matriz ser puede entender como una lista de listas, de manera similar a las listas enlazadas, para acceder a un elemento se debe de indicar en que columna y fila está el elemento al que se desea acceder.
+Se implementó una matriz para archivar los bloques, con esto se sobre entiende que la matriz contiene los diferentes tipos de bloques. Una matriz ser puede entender como una lista de listas, de manera similar a las listas enlazadas, para acceder a un elemento se debe de indicar en que columna y fila está el elemento al que se desea acceder. Cada elemento consiste en un objeto bloque que almacena las características necesarias para el juego. La matriz se crea mediante una función que genera bloques de manera aleatoria, siempre teniendo en cuenta dinámicas establecidas del juego (por ejemplo encima de un bloque profundo deben de haber solamente bloques internos)
 
-## Descripción de los algorítmos utilizados
+![implementación y documentación importante acerca de la función que llena la matriz](http://imgfz.com/i/HXbZilu.png)
+
+## Descripción de los algoritmos utilizados
 
 1. Cliente
-
+El cliente es una interfaz donde el usuario al comienzo aporta datos necesarios para la conexión y su identificador. Posteriormente se adentra en el juego donde el dispondrá de teclas para mover la barra, activar el modo profundo y activar el giro de barra. 
 2. Server
 * Creador de Matriz de Bloques
-Es un algoritmo que se encarga de crear la matriz que contiene a los bloques, de manera aleatoria elige los tipos de bloques, cuando se crea un bloque profundo, se asegura de que todos los que están directamente por encima de él sean bloques internos. 
+Es un algoritmo que se encarga de crear la matriz que contiene a los bloques, de manera aleatoria elige los tipos de bloques. Cuando se crea un bloque profundo, se asegura de que todos los que están directamente por encima de él sean bloques internos. Además también tiene una probabilidad distribuida para todos los tipos de bloques, que cambia de manera que sean limitados los bloques profundos(y por asociación los internos) que aparecen en la matriz.
+
+![implementación y documentación importante acerca de la función que llena la matriz](http://imgfz.com/i/HXbZilu.png)
 
 * Algoritmo para definir sorpresa
-Es un algoritmo que define la probabilidad de un bloque de que contener una sorpresa y también cuaal contendrá. Para ello genera un numero aleatorio del 1-4, si el núumero es igual a 1, (probabilidad del 25%) el bloque contendrá una sorpresa, despu{es se generará de nuevo un número del 1-4,dependiendo del digito en que resulte tendrá una determinada sorpresa.
+Es un algoritmo que define la probabilidad de un bloque de que contener una sorpresa y también cual contendrá. Para ello genera un numero aleatorio del 1-4, si el número es igual a 1, (probabilidad del 25%) el bloque contendrá una sorpresa, después se generará de nuevo un número del 1-4,dependiendo del digito en que resulte tendrá una determinada sorpresa.
+
+![Documentación importante acerca de la función que define la sorpresa](http://imgfz.com/i/JaRj8wL.png)
 
 * Comunicador con el cliente
 Es un algoritmo que está a la espera permanente de un mensaje del cliente, después una clase determinada del jugador se encargará de interpretar estos mensajes. Hechos los cambios en el servidor en base a la información obtenida del cliente, enviará un mensaje al cliente acerca de esos cambios.
 
 ## Problemas encontrados 
-* En general al principio se tuvieron problemas con respecto a una idea erronea que se ten{ia de las listas y de las matrices, se estaban considerando directamente como punteros, y por ende al principio no se guardaban bien las variables. 
+* En general al principio se tuvieron problemas con respecto a una idea errónea que se tenía de las listas y de las matrices, se estaban considerando directamente como punteros, y por ende al principio no se guardaban bien las variables. 
 
-* Se tuvieron problemas al inicio con las bolas y cómo se guardaban, ya que no se pueden crear arrays de tamaño variable, despu{es se ideo generar una lista doblemente enlazada, sin embargo se empezar a corromper los datos a lo largo de la codificación. Al final se consideró que el único dato relevante de las pelotas era su velocidad y que su posición en el arreglo serpia lo que lo diferencia de los demás
+* Se tuvieron problemas al inicio con las bolas y cómo se guardaban, ya que no se pueden crear arrays de tamaño variable, después se ideo generar una lista doblemente enlazada, sin embargo se empezar a corromper los datos a lo largo de la codificación. Al final se consideró que el único dato relevante de las pelotas era su velocidad y que su posición en el arreglo serpia lo que lo diferencia de los demás
 
-* Para la creación de los sockets se debía modificar el archivo CMake lists y añadir una bandera necesaria, hasta que se encontró esto, tuvimos dificultades en entender qué se debía modificar. 
+* Para la creación de los sockets e hilos se debía modificar el archivo CMake lists y añadir una bandera necesaria, hasta que se encontró esto, tuvimos dificultades en entender qué se debía modificar. 
 
+*El compilador en la clase cliente solamente compila la interfaz dejando por fuera toda la logística de comunicación entre el servidor y el cliente, una vez añadido al archivo CMakelists, se determinó que seguía existiendo un error durante la compilación donde se genera dos veces el mismo archivo en tiempo de compilación. Mediante consultas al tutor se determinó que el error se podría deber a algún desajuste del IDE o alguna modificación sobre los archivos CMAKE. No pudo ser solucionado.
 
 
 
