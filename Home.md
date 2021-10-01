@@ -64,7 +64,9 @@ El juego debe desarrollarse en dos bloques principales, uno servidor que manejar
 ### Listas enlazadas
 
 Se utilizaron para guardar las velocidades de las pelotas en juego,  se implementaron mediante arrays ya que estos ordena elementos enlazándolos entre sí. Dado que no se ocupaba una funcionalidad específica, para acceder a un elemento simplemente basta con indicar la posición a la que se desea acceder y se devuelve el valor guardado, esto significa que la posición del elemento sirve como identificador de cada bola y se ahorra el crear una nueva estructura. Se crearon funciones para modificar el contenido, algunas aumenta el valor de las bolas, otras añaden o eliminan bolas.
-![Implementación](http://imgfz.com/i/wiDpRQ2.png)
+
+!["Implementación"](http://imgfz.com/i/wiDpRQ2.png)
+
 ![Ejemplo función que modifica cuando se pierde bola](http://imgfz.com/i/eGBOxVb.png)
 
 ### Matriz
